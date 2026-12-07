@@ -40,6 +40,12 @@ body {
   min-height: 100vh;
 }
 
+#root {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
 body::before {
   content: '';
   position: fixed;
@@ -750,8 +756,9 @@ a.project-ascii:hover {
   text-shadow: 0 0 5px currentColor;
 }
 
-a.project-ascii:hover .project-ascii__art {
-  color: var(--accent-hot);
+a.project-ascii:hover .project-ascii__art,
+a.project-ascii:hover .project-ascii__art span {
+  color: var(--accent-hot) !important;
   text-shadow: 0 0 10px rgba(232, 169, 75, 0.38);
 }
 
@@ -1559,6 +1566,65 @@ a.contact-card:hover {
   }
 }
 
+
+/* ---------- Background / foreground FX ---------- */
+
+.bg-fx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bg-fx--glitch {
+  z-index: -1;
+}
+
+.bg-fx--snow {
+  z-index: 9991;
+  opacity: 0.85;
+}
+
+.bg-fx .letter-glitch,
+.bg-fx .pixel-snow-container {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Mouse FX ---------- */
+
+.mouse-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+}
+
+.mouse-fx__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mouse-fx__glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 280px;
+  margin-left: -140px;
+  margin-top: -140px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(232, 169, 75, 0.12) 0%,
+    rgba(127, 167, 201, 0.1) 35%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform, opacity;
+}
 /* ---------- CRT page transition ---------- */
 
 .screen {
@@ -1813,5 +1879,9 @@ a.contact-card:hover {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .mouse-fx {
+    display: none !important;
   }
 }
