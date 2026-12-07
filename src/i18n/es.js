@@ -1,19 +1,20 @@
 export const es = {
   meta: {
-    title: 'David López - Ingeniero de Software',
+    title: 'David López - Desarrollador de videojuegos y software',
     description:
-      'Portafolio de David López López, ingeniero de software centrado en programación de sistemas, software interactivo y ciberseguridad.'
+      'Portafolio de David López López, desarrollador centrado en programación de gameplay, software interactivo y experiencias digitales cuidadas.'
   },
   common: {
     skipToContent: 'Saltar al contenido',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
+    close: 'Cerrar',
     primaryNav: 'Principal',
     footerNav: 'Pie de página',
     language: 'Idioma',
     switchTo: 'Switch to English',
     builtWith: 'hecho con React y Node',
-    playView: 'jugar / ver',
+    playView: 'abrir / ver',
     source: 'código'
   },
   nav: {
@@ -29,34 +30,45 @@ export const es = {
     email: 'Correo'
   },
   profile: {
-    role: 'Ingeniero de Software',
+    role: 'Desarrollador de videojuegos y software',
     tagline:
-      'Programación de sistemas, software interactivo y un interés creciente por la ciberseguridad.',
+      'Programación de gameplay, sistemas interactivos y software que se siente bien al usarlo.',
     location: 'España · Disponible en remoto',
     bio: [
-      'Soy ingeniero de software formado en programación de sistemas, con experiencia en la creación de software interactivo en equipos multidisciplinares. En 42 Madrid trabajé con C y C++ en proyectos centrados en algoritmos, estructuras de datos, gestión de memoria, análisis sintáctico y programación concurrente en Linux. También he construido proyectos que integran aplicaciones con bases de datos y servicios mediante HTTP y Docker.',
-      'Mi experiencia profesional en el desarrollo de videojuegos ha reforzado mis habilidades de depuración, optimización, análisis de problemas y colaboración. Tras completar el Common Core de 42 Madrid, quiero orientar mi carrera hacia la ciberseguridad y seguir aprendiendo sobre protección de sistemas, monitorización, análisis de riesgos y detección de incidentes.'
+      'Soy desarrollador con formación en programación de sistemas y un grado en Diseño y Desarrollo de Videojuegos. En 42 Madrid construí proyectos de bajo nivel en C y C++ centrados en algoritmos, gestión de memoria, análisis sintáctico y concurrencia, lo que me dio una base sólida para escribir código eficiente y fiable tanto para juegos como para software.',
+      'Como programador de gameplay he trabajado con Unity, Unreal Engine y Godot en equipos multidisciplinares, implementando mecánicas, IA y herramientas, analizando rendimiento y depurando interacciones complejas. También publico pequeños juegos y proyectos de game jam en itch.io, y me encanta convertir una idea de diseño en un sistema jugable o usable y pulirlo hasta que se sienta bien.'
     ],
     skills: [
       {
-        title: 'Lenguajes',
-        items: ['C', 'C++', 'C#', 'Python', 'Java', 'JavaScript']
-      },
-      {
-        title: 'Sistemas y herramientas',
+        title: 'Gameplay e interacción',
         items: [
-          'Linux',
-          'Docker',
-          'Git',
-          'Programación de sistemas',
-          'Shell',
-          'Análisis sintáctico',
-          'Depuración'
+          'Sistemas de gameplay',
+          'Sistemas interactivos',
+          'IA para juegos',
+          'Física y mecánicas',
+          'Prototipado',
+          'Feedback de usuario'
         ]
       },
       {
-        title: 'Desarrollo',
-        items: ['Godot', 'Unity', 'Unreal Engine', 'PostgreSQL', 'HTTP']
+        title: 'Motores',
+        items: ['Unity', 'Unreal Engine', 'Godot']
+      },
+      {
+        title: 'Lenguajes',
+        items: ['C#', 'C++', 'C', 'Python', 'Java', 'JavaScript']
+      },
+      {
+        title: 'Herramientas y pipelines',
+        items: [
+          'Git',
+          'Docker',
+          'Linux',
+          'Profiling',
+          'Depuración',
+          'PostgreSQL',
+          'HTTP'
+        ]
       },
       {
         title: 'Fundamentos',
@@ -68,16 +80,6 @@ export const es = {
           'Sincronización',
           'Optimización',
           'Resolución de problemas'
-        ]
-      },
-      {
-        title: 'Enfoque profesional',
-        items: [
-          'Ciberseguridad',
-          'Seguridad de sistemas',
-          'Monitorización de servicios',
-          'Análisis de riesgos',
-          'Respuesta a incidentes'
         ]
       }
     ],
@@ -122,21 +124,20 @@ export const es = {
     ]
   },
   home: {
-    status:
-      'abierto a puestos de ingeniería de software con enfoque en ciberseguridad',
+    status: 'abierto a puestos de videojuegos y software',
     viewProjects: './ver_proyectos',
     contact: './contacto',
     featuredEyebrow: 'trabajo destacado',
-    featuredTitle: 'Proyectos seleccionados',
+    featuredTitle: 'Trabajo seleccionado',
     allProjects: 'cd ./proyectos',
     nextEyebrow: 'siguiente paso',
-    nextTitle: 'Construyamos algo juntos.',
+    nextTitle: 'Construyamos el próximo proyecto juntos.',
     nextText:
-      'Disponible para puestos de ingeniería de software, especialmente en ciberseguridad.',
+      'Disponible para puestos de programación de gameplay, desarrollo de videojuegos y software.',
     startConversation: './iniciar_conversacion'
   },
   about: {
-    title: 'Un desarrollador que cuida los detalles.',
+    title: 'Un desarrollador que cuida cómo se siente.',
     quickFacts: 'Datos rápidos',
     facts: {
       role: 'rol',
@@ -145,18 +146,21 @@ export const es = {
       languages: 'idiomas'
     },
     skillsEyebrow: 'herramientas',
-    skillsTitle: 'Habilidades y tecnologías',
+    skillsTitle: 'Herramientas de desarrollo',
     experienceEyebrow: 'trayectoria',
     experienceTitle: 'Experiencia',
     educationEyebrow: 'formación',
     educationTitle: 'Formación'
   },
   projects: {
-    title: 'Proyectos que he construido',
+    title: 'Juegos y software que he construido',
     lead:
-      'Una selección de software y juegos que he construido o en los que he participado. Cada uno me enseñó algo nuevo.',
+      'Una selección de juegos, herramientas y software interactivo que he construido o en los que he participado, desde game jams hasta trabajo de producción.',
     filterByType: 'Filtrar proyectos por tipo',
     filterByTag: 'Filtrar proyectos por etiqueta',
+    asciiLabel: 'señal visual',
+    asciiOpen: 'abrir proyecto',
+    asciiPreview: 'vista previa',
     categories: {
       all: 'todos',
       software: 'software',
@@ -254,7 +258,7 @@ export const es = {
   contact: {
     title: 'Hablemos.',
     lead:
-      '¿Tienes un proyecto en mente o simplemente quieres saludar? Envíame un mensaje y te responderé en un día o dos.',
+      '¿Tienes un juego, un prototipo, un producto o un equipo que necesita un desarrollador? Envíame un mensaje y te responderé en un día o dos.',
     labels: {
       email: 'email',
       location: 'ubicación',
@@ -266,6 +270,47 @@ export const es = {
     sending: 'enviando...',
     success: 'mensaje enviado correctamente',
     error: 'Algo salió mal.'
+  },
+  achievements: {
+    eyebrow: 'tu progreso',
+    title: 'Logros',
+    open: 'Abrir logros',
+    unlockedLabel: 'logro desbloqueado',
+    lockedLabel: 'bloqueado',
+    progressLabel: 'Logros completados',
+    progress: '{unlocked} de {total} logros desbloqueados.',
+    completeEyebrow: '100% completado',
+    completeTitle: 'Todos los logros desbloqueados',
+    completeText:
+      'Has recorrido todo el portafolio. Si te ha gustado lo que has visto, hablemos de tu próximo proyecto de juego o software.',
+    completeCta: 'ir al formulario de contacto',
+    completeDismiss: 'seguir explorando',
+    items: {
+      'first-visit': {
+        title: '¡Hola, mundo!',
+        description: 'Has encendido el portafolio por primera vez.'
+      },
+      'visit-home': {
+        title: 'Pantalla de inicio',
+        description: 'Has abierto la página de inicio.'
+      },
+      'visit-about': {
+        title: 'Perfil',
+        description: 'Has visitado la página sobre mí.'
+      },
+      'visit-projects': {
+        title: 'Explorador de proyectos',
+        description: 'Has explorado la lista de proyectos.'
+      },
+      'visit-contact': {
+        title: 'Canal abierto',
+        description: 'Has abierto la página de contacto.'
+      },
+      'first-project-click': {
+        title: 'Primer contacto',
+        description: 'Has hecho clic en un proyecto por primera vez.'
+      }
+    }
   },
   notFound: {
     title: 'Página no encontrada',

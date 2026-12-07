@@ -1,15 +1,19 @@
 import { Link } from 'react-router-dom'
 import { Icon } from '../components/Icon.jsx'
+import ProjectAscii from '../components/ProjectAscii.jsx'
 import Prompt from '../components/Prompt.jsx'
 import Reveal from '../components/Reveal.jsx'
+import { useAchievements } from '../achievements/index.jsx'
 import { useLanguage, useProfile, useProjects } from '../i18n/index.jsx'
 
-const featuredOrder = ['ft-transcendence', 'diescend', 'minishell']
+const featuredOrder = ['diescend', 'ft-transcendence', 'ready-steadicam']
 
 export default function Home() {
   const { t } = useLanguage()
   const profile = useProfile()
   const projects = useProjects()
+  const { unlock } = useAchievements()
+  const openProject = () => unlock('first-project-click')
 
   const featured = projects
     .filter((project) => project.featured)
@@ -81,6 +85,7 @@ export default function Home() {
                 key={project.slug}
                 className="card project-card"
                 delay={index * 90}
+                onClick={openProject}
               >
                 <div className="project-card__top">
                   <h3>{project.title}</h3>
@@ -88,6 +93,12 @@ export default function Home() {
                     <span className="project-card__year">{project.year}</span>
                   )}
                 </div>
+                <ProjectAscii
+                  slug={project.slug}
+                  title={project.title}
+                  href={project.live}
+                  onOpen={openProject}
+                />
                 <p>{project.description}</p>
                 <ul className="tags">
                   {project.tags.map((tag) => (

@@ -1,19 +1,20 @@
 export const en = {
   meta: {
-    title: 'David López - Software Engineer',
+    title: 'David López - Game & Software Developer',
     description:
-      'Portfolio of David López López, a software engineer focused on systems programming, interactive software, and cybersecurity.'
+      'Portfolio of David López López, a developer focused on gameplay programming, interactive systems, and polished digital experiences.'
   },
   common: {
     skipToContent: 'Skip to content',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
+    close: 'Close',
     primaryNav: 'Primary',
     footerNav: 'Footer',
     language: 'Language',
     switchTo: 'Cambiar a español',
     builtWith: 'built with React & Node',
-    playView: 'play / view',
+    playView: 'open / view',
     source: 'source'
   },
   nav: {
@@ -29,34 +30,45 @@ export const en = {
     email: 'Email'
   },
   profile: {
-    role: 'Software Engineer',
+    role: 'Game & Software Developer',
     tagline:
-      'Systems programming, interactive software, and a growing focus on cybersecurity.',
+      'Gameplay programming, interactive systems, and software that feels good to use.',
     location: 'Spain · Open to remote',
     bio: [
-      'I am a software engineer trained in systems programming, with experience building interactive software in multidisciplinary teams. At 42 Madrid I worked with C and C++ on projects focused on algorithms, data structures, memory management, parsing, and concurrent programming on Linux. I have also built projects integrating applications with databases and services over HTTP and Docker.',
-      'My professional experience in game development has strengthened my debugging, optimization, problem analysis, and collaboration skills. After completing the 42 Madrid Common Core, I want to move my career toward cybersecurity and keep learning about system protection, monitoring, risk analysis, and incident detection.'
+      'I am a developer with a background in systems programming and a degree in Video Game Design and Development. At 42 Madrid I built low-level projects in C and C++ focused on algorithms, memory management, parsing, and concurrency, which gave me a strong foundation for writing efficient and reliable code for both games and software.',
+      'As a gameplay programmer I have worked with Unity, Unreal Engine, and Godot in multidisciplinary teams, implementing mechanics, AI, and tools, profiling performance, and debugging complex interactions. I also ship small games and game-jam projects on itch.io, and I enjoy turning an idea into a playable or usable system and polishing it until it feels right.'
     ],
     skills: [
       {
-        title: 'Languages',
-        items: ['C', 'C++', 'C#', 'Python', 'Java', 'JavaScript']
-      },
-      {
-        title: 'Systems & tools',
+        title: 'Gameplay & interaction',
         items: [
-          'Linux',
-          'Docker',
-          'Git',
-          'Systems programming',
-          'Shell',
-          'Parsing',
-          'Debugging'
+          'Gameplay systems',
+          'Interactive systems',
+          'Game AI',
+          'Physics & mechanics',
+          'Prototyping',
+          'User feedback'
         ]
       },
       {
-        title: 'Development',
-        items: ['Godot', 'Unity', 'Unreal Engine', 'PostgreSQL', 'HTTP']
+        title: 'Engines',
+        items: ['Unity', 'Unreal Engine', 'Godot']
+      },
+      {
+        title: 'Languages',
+        items: ['C#', 'C++', 'C', 'Python', 'Java', 'JavaScript']
+      },
+      {
+        title: 'Tools & pipelines',
+        items: [
+          'Git',
+          'Docker',
+          'Linux',
+          'Profiling',
+          'Debugging',
+          'PostgreSQL',
+          'HTTP'
+        ]
       },
       {
         title: 'Fundamentals',
@@ -68,16 +80,6 @@ export const en = {
           'Synchronization',
           'Optimization',
           'Problem solving'
-        ]
-      },
-      {
-        title: 'Professional focus',
-        items: [
-          'Cybersecurity',
-          'Systems security',
-          'Service monitoring',
-          'Risk analysis',
-          'Incident response'
         ]
       }
     ],
@@ -122,20 +124,19 @@ export const en = {
     ]
   },
   home: {
-    status: 'open to software engineering roles with a focus on cybersecurity',
+    status: 'open to game and software roles',
     viewProjects: './view_projects',
     contact: './contact',
     featuredEyebrow: 'featured work',
-    featuredTitle: 'Selected projects',
+    featuredTitle: 'Selected work',
     allProjects: 'cd ./projects',
     nextEyebrow: 'next step',
-    nextTitle: "Let's build something together.",
-    nextText:
-      'Open to software engineering roles, especially in cybersecurity.',
+    nextTitle: "Let's build the next project together.",
+    nextText: 'Open to gameplay programming, game development, and software roles.',
     startConversation: './start_conversation'
   },
   about: {
-    title: 'A developer who cares about the details.',
+    title: 'A developer who cares about how it feels.',
     quickFacts: 'Quick facts',
     facts: {
       role: 'role',
@@ -144,18 +145,21 @@ export const en = {
       languages: 'languages'
     },
     skillsEyebrow: 'toolkit',
-    skillsTitle: 'Skills & technologies',
+    skillsTitle: 'Development toolkit',
     experienceEyebrow: 'journey',
     experienceTitle: 'Experience',
     educationEyebrow: 'education',
     educationTitle: 'Education'
   },
   projects: {
-    title: "Projects I've built",
+    title: "Games & software I've built",
     lead:
-      'A selection of software and games I have built or contributed to. Each one taught me something new.',
+      'A selection of games, tools, and interactive software I have built or contributed to, from game jams to production work.',
     filterByType: 'Filter projects by type',
     filterByTag: 'Filter projects by tag',
+    asciiLabel: 'signal feed',
+    asciiOpen: 'open project',
+    asciiPreview: 'preview',
     categories: {
       all: 'all',
       software: 'software',
@@ -253,7 +257,7 @@ export const en = {
   contact: {
     title: "Let's talk.",
     lead:
-      "Have a project in mind or just want to say hi? Drop me a message and I'll get back to you within a day or two.",
+      "Have a game, prototype, product, or team that needs a developer? Drop me a message and I'll get back to you within a day or two.",
     labels: {
       email: 'email',
       location: 'location',
@@ -265,6 +269,47 @@ export const en = {
     sending: 'sending...',
     success: 'message sent successfully',
     error: 'Something went wrong.'
+  },
+  achievements: {
+    eyebrow: 'your progress',
+    title: 'Achievements',
+    open: 'Open achievements',
+    unlockedLabel: 'achievement unlocked',
+    lockedLabel: 'locked',
+    progressLabel: 'Achievements completed',
+    progress: '{unlocked} of {total} achievements unlocked.',
+    completeEyebrow: '100% complete',
+    completeTitle: 'All achievements unlocked',
+    completeText:
+      "You made it through the whole portfolio. If you liked what you saw, let's talk about your next game or software project.",
+    completeCta: 'go to contact form',
+    completeDismiss: 'keep browsing',
+    items: {
+      'first-visit': {
+        title: 'Hello, World!',
+        description: 'Booted up the portfolio for the first time.'
+      },
+      'visit-home': {
+        title: 'Home Screen',
+        description: 'Opened the home page.'
+      },
+      'visit-about': {
+        title: 'Profile',
+        description: 'Checked out the about page.'
+      },
+      'visit-projects': {
+        title: 'Project Explorer',
+        description: 'Browsed the project list.'
+      },
+      'visit-contact': {
+        title: 'Open Channel',
+        description: 'Opened the contact page.'
+      },
+      'first-project-click': {
+        title: 'First Contact',
+        description: 'Clicked on a project for the first time.'
+      }
+    }
   },
   notFound: {
     title: 'Page not found',

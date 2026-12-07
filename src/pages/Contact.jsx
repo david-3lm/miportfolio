@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { Icon } from '../components/Icon.jsx'
 import Prompt from '../components/Prompt.jsx'
 import { useLanguage, useProfile } from '../i18n/index.jsx'
@@ -11,6 +12,31 @@ export default function Contact() {
   const [error, setError] = useState('')
   const { t } = useLanguage()
   const profile = useProfile()
+  const { hash } = useLocation()
+
+  useEffect(() => {
+    if (hash !== '#contact-form') return
+
+    const formElement = document.getElementById('contact-form')
+    if (!formElement) return
+
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)')
+      .matches
+      ? 'auto'
+      : 'smooth'
+
+    const timer = window.setTimeout(() => {
+      formElement.scrollIntoView({ behavior, block: 'start' })
+      const firstField = formElement.querySelector(
+        'input:not([tabindex="-1"])'
+      )
+      if (firstField instanceof HTMLElement) {
+        firstField.focus({ preventScroll: true })
+      }
+    }, 280)
+
+    return () => window.clearTimeout(timer)
+  }, [hash])
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -87,7 +113,12 @@ export default function Contact() {
             </div>
           </div>
 
-          <form className="card contact-form" onSubmit={handleSubmit} noValidate>
+          <form
+            id="contact-form"
+            className="card contact-form"
+            onSubmit={handleSubmit}
+            noValidate
+          >
             <div className="honeypot" aria-hidden="true">
               <label htmlFor="company">{t('contact.labels.company')}</label>
               <input

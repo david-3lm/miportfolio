@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Icon } from './Icon.jsx'
 import LanguageToggle from './LanguageToggle.jsx'
+import { AchievementLauncher } from './Achievements.jsx'
 import { useLanguage, useProfile } from '../i18n/index.jsx'
 
 const links = [
@@ -65,6 +66,7 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
+          <AchievementLauncher />
           <LanguageToggle />
           <a
             className="button button--sm nav__cta"

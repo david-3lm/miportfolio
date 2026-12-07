@@ -11,7 +11,7 @@ export const projectMeta = [
     slug: 'minishell',
     year: '42 Madrid',
     category: 'software',
-    featured: true,
+    featured: false,
     repo: null,
     live: null
   },
@@ -43,7 +43,7 @@ export const projectMeta = [
     slug: 'ready-steadicam',
     year: null,
     category: 'game',
-    featured: false,
+    featured: true,
     repo: null,
     live: 'https://david-3lm.itch.io/ready-steadicam'
   },

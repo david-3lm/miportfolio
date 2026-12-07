@@ -1,13 +1,15 @@
 import { useMemo, useState } from 'react'
 import { Icon } from '../components/Icon.jsx'
+import ProjectAscii from '../components/ProjectAscii.jsx'
 import Prompt from '../components/Prompt.jsx'
 import Reveal from '../components/Reveal.jsx'
+import { useAchievements } from '../achievements/index.jsx'
 import { useLanguage, useProjects } from '../i18n/index.jsx'
 
 const categories = [
   { value: 'all', key: 'projects.categories.all' },
-  { value: 'software', key: 'projects.categories.software' },
-  { value: 'game', key: 'projects.categories.game' }
+  { value: 'game', key: 'projects.categories.game' },
+  { value: 'software', key: 'projects.categories.software' }
 ]
 
 export default function Projects() {
@@ -15,6 +17,8 @@ export default function Projects() {
   const [activeTag, setActiveTag] = useState('all')
   const { t } = useLanguage()
   const projects = useProjects()
+  const { unlock } = useAchievements()
+  const openProject = () => unlock('first-project-click')
 
   const byCategory = useMemo(
     () =>
@@ -96,6 +100,7 @@ export default function Projects() {
               key={project.slug}
               className="card project-card"
               delay={index * 60}
+              onClick={openProject}
             >
               <div className="project-card__top">
                 <h2>{project.title}</h2>
@@ -103,6 +108,12 @@ export default function Projects() {
                   <span className="project-card__year">{project.year}</span>
                 )}
               </div>
+              <ProjectAscii
+                slug={project.slug}
+                title={project.title}
+                href={project.live}
+                onOpen={openProject}
+              />
               <p>{project.description}</p>
               <ul className="tags">
                 {project.tags.map((tag) => (

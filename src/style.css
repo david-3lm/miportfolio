@@ -702,6 +702,59 @@ body.is-rewriting :is(h1, h2, h3, p, li, a, button, span, dt, dd, strong) {
   font-size: 0.82rem;
 }
 
+/* ---------- Project ASCII art ---------- */
+
+.project-ascii {
+  display: block;
+  padding: 0.55rem 0.65rem 0.45rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+a.project-ascii:hover {
+  background: var(--surface-2);
+  border-color: var(--accent-hot);
+}
+
+.project-ascii__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.project-ascii__label span:last-child {
+  color: var(--accent-hot);
+}
+
+.project-ascii__art {
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--ascii-size, 5px);
+  line-height: 1.03;
+  color: var(--accent);
+  text-align: center;
+  white-space: pre;
+  text-shadow: 0 0 8px rgba(127, 167, 201, 0.28);
+  transition: color 0.15s ease, text-shadow 0.15s ease;
+}
+
+.project-ascii__art span span {
+  text-shadow: 0 0 5px currentColor;
+}
+
+a.project-ascii:hover .project-ascii__art {
+  color: var(--accent-hot);
+  text-shadow: 0 0 10px rgba(232, 169, 75, 0.38);
+}
+
 /* ---------- Reveal animations ---------- */
 
 .reveal {
@@ -1134,6 +1187,378 @@ a.contact-card:hover {
   font-size: 0.78rem;
 }
 
+/* ---------- Achievements ---------- */
+
+.achievement-launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.55rem;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-hot);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.achievement-launcher:hover {
+  background: var(--surface-2);
+  border-color: var(--accent-hot);
+}
+
+.achievement-launcher__count {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.achievement-toasts {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: min(360px, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.achievement-toast {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.85rem 0.9rem;
+  pointer-events: auto;
+  background: var(--surface);
+  border: 1px solid var(--accent-hot);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5),
+    0 0 22px rgba(232, 169, 75, 0.12);
+  animation: achievement-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.achievement-toast__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  color: var(--accent-hot);
+  border: 1px solid rgba(232, 169, 75, 0.45);
+  background: rgba(232, 169, 75, 0.08);
+}
+
+.achievement-toast__copy {
+  display: grid;
+  flex: 1;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.achievement-toast__eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-hot);
+}
+
+.achievement-toast__copy strong {
+  font-size: 0.86rem;
+  color: var(--text);
+}
+
+.achievement-toast__copy p {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.achievement-toast__close,
+.achievements-panel__close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.achievement-toast__close:hover,
+.achievements-panel__close:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.achievements-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(3, 7, 14, 0.74);
+  backdrop-filter: blur(2px);
+  animation: achievements-fade-in 0.18s ease both;
+}
+
+.achievements-panel {
+  width: min(470px, 100vw);
+  height: 100%;
+  overflow-y: auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  background: var(--bg-soft);
+  border-left: 1px solid var(--border-strong);
+  box-shadow: -24px 0 60px rgba(0, 0, 0, 0.55);
+  animation: achievements-panel-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.achievements-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.achievements-panel__head h2 {
+  margin: 0;
+}
+
+.achievements-panel__close {
+  width: 36px;
+  height: 36px;
+  border-color: var(--border);
+}
+
+.achievements-progress {
+  margin-bottom: 1.35rem;
+}
+
+.achievements-progress__bar {
+  height: 9px;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.achievements-progress__bar span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent-hot) 0 6px,
+    transparent 6px 9px
+  );
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.achievements-progress p {
+  margin: 0.45rem 0 0;
+  font-size: 0.76rem;
+}
+
+.achievements-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.achievement {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.75rem 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  opacity: 0.62;
+  transition: opacity 0.15s ease, border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.achievement--unlocked {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  opacity: 1;
+}
+
+.achievement__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.achievement--unlocked .achievement__icon {
+  color: var(--accent-hot);
+  border-color: rgba(232, 169, 75, 0.5);
+}
+
+.achievement__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.achievement__copy strong {
+  display: block;
+  margin-bottom: 0.1rem;
+  font-size: 0.84rem;
+  color: var(--text);
+}
+
+.achievement__copy p {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.achievement__status {
+  flex: 0 0 auto;
+  padding-top: 0.15rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.achievement--unlocked .achievement__status {
+  color: var(--accent-hot);
+}
+
+.achievement-complete-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(3, 7, 14, 0.78);
+  backdrop-filter: blur(3px);
+  animation: achievements-fade-in 0.18s ease both;
+}
+
+.achievement-complete {
+  position: relative;
+  width: min(430px, 100%);
+  padding: 1.7rem 1.6rem 1.5rem;
+  text-align: center;
+  background: var(--bg-soft);
+  border: 1px solid var(--accent-hot);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(232, 169, 75, 0.14);
+  animation: achievement-complete-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.achievement-complete h2 {
+  margin: 0 0 0.55rem;
+}
+
+.achievement-complete .eyebrow {
+  margin-bottom: 0.3rem;
+}
+
+.achievement-complete__text {
+  margin: 0 auto;
+  max-width: 36ch;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.achievement-complete__icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 0.85rem;
+  color: var(--accent-hot);
+  border: 1px solid rgba(232, 169, 75, 0.5);
+  background: rgba(232, 169, 75, 0.08);
+  box-shadow: 0 0 24px rgba(232, 169, 75, 0.12);
+}
+
+.achievement-complete__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-top: 1.15rem;
+}
+
+.achievement-complete__actions .button {
+  font-size: 0.78rem;
+}
+
+.achievement-complete__close {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.achievement-complete__close:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+@keyframes achievement-complete-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes achievement-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes achievements-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes achievements-panel-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
 /* ---------- CRT page transition ---------- */
 
 .screen {
@@ -1327,7 +1752,8 @@ a.contact-card:hover {
     align-self: flex-start;
   }
 
-  .lang-switch {
+  .lang-switch,
+  .achievement-launcher {
     align-self: flex-start;
   }
 
@@ -1354,6 +1780,25 @@ a.contact-card:hover {
 
   .card {
     padding: 1.1rem;
+  }
+
+  .achievement-toasts {
+    right: 0.65rem;
+    bottom: 0.65rem;
+    width: calc(100vw - 1.3rem);
+  }
+
+  .achievements-panel {
+    padding: 1rem;
+  }
+
+  .achievement__status {
+    display: none;
+  }
+
+  .achievement-complete__actions .button {
+    flex: 1 1 100%;
+    justify-content: center;
   }
 }
 
