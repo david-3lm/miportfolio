@@ -33,10 +33,10 @@ export const en = {
     role: 'Game & Software Developer',
     tagline:
       'Gameplay programming, interactive systems, and software that feels good to use.',
-    location: 'Spain · Open to remote',
+    location: 'Spain · Open to remote & onsite roles in Madrid',
     bio: [
       'I am a developer with a background in systems programming and a degree in Video Game Design and Development. At 42 Madrid I built low-level projects in C and C++ focused on algorithms, memory management, parsing, and concurrency, which gave me a strong foundation for writing efficient and reliable code for both games and software.',
-      'As a gameplay programmer I have worked with Unity, Unreal Engine, and Godot in multidisciplinary teams, implementing mechanics, AI, and tools, profiling performance, and debugging complex interactions. I also ship small games and game-jam projects on itch.io, and I enjoy turning an idea into a playable or usable system and polishing it until it feels right.'
+      'As a gameplay programmer I have worked with Unity, Unreal Engine, and Godot in multidisciplinary teams, implementing mechanics, AI, and tools, profiling performance, and debugging complex interactions. I also ship small games and 48-hour game-jam projects on itch.io — often as the sole programmer on the team — and I enjoy turning an idea into a playable or usable system and polishing it until it feels right.'
     ],
     skills: [
       {
@@ -80,6 +80,17 @@ export const en = {
           'Synchronization',
           'Optimization',
           'Problem solving'
+        ]
+      },
+      {
+        title: 'AI-assisted development',
+        items: [
+          'OpenCode',
+          'LLM agents',
+          'Task breakdown',
+          'Code review',
+          'Debugging',
+          'Validation'
         ]
       }
     ],
@@ -146,6 +157,31 @@ export const en = {
     },
     skillsEyebrow: 'toolkit',
     skillsTitle: 'Development toolkit',
+    jamsEyebrow: 'creative practice',
+    jamsTitle: '48-hour game jams',
+    jamsCta: 'see jam projects on itch.io',
+    jamsCardTitle: 'Creativity under pressure',
+    jamsText:
+      'I love 48-hour game jams: they train rapid problem-solving, decision-making under pressure and turning a rough idea into a playable experience. I have shipped 9 game-jam projects on itch.io, mostly as the only programmer on the team.',
+    jamsTags: [
+      '48h sprints',
+      'Rapid prototyping',
+      'Solo programmer',
+      'Game jams',
+      'Creative direction',
+      'Decision-making'
+    ],
+    aiTitle: 'AI-assisted development',
+    aiText:
+      'I use AI agents and LLM assistants as part of my workflow: task breakdown, prototyping, code review, debugging and validation. I do not accept generated code blindly — I check architecture, behaviour and maintainability.',
+    aiTags: [
+      'OpenCode',
+      'LLM agents',
+      'Prototyping',
+      'Code review',
+      'Debugging',
+      'Validation'
+    ],
     experienceEyebrow: 'journey',
     experienceTitle: 'Experience',
     educationEyebrow: 'education',

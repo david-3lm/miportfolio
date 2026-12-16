@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon.jsx'
 import Prompt from '../components/Prompt.jsx'
 import Reveal from '../components/Reveal.jsx'
 import useInView from '../hooks/useInView.js'
@@ -76,6 +77,45 @@ export default function About() {
               </ul>
             </Reveal>
           ))}
+        </div>
+
+        <div className="section__head section__head--spaced">
+          <div>
+            <p className="eyebrow">{t('about.jamsEyebrow')}</p>
+            <h2>{t('about.jamsTitle')}</h2>
+          </div>
+          <a
+            className="link-arrow"
+            href="https://david-3lm.itch.io/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t('about.jamsCta')} <Icon name="external" size={16} />
+          </a>
+        </div>
+
+        <div className="grid grid--3">
+          <Reveal as="article" className="card skill-card feature-card" delay={0}>
+            <div className="feature-card__stat">48h</div>
+            <h3>{t('about.jamsCardTitle')}</h3>
+            <p>{t('about.jamsText')}</p>
+            <ul className="tags tags--large">
+              {t('about.jamsTags').map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+          </Reveal>
+
+          <Reveal as="article" className="card skill-card feature-card" delay={90}>
+            <div className="feature-card__stat">AI</div>
+            <h3>{t('about.aiTitle')}</h3>
+            <p>{t('about.aiText')}</p>
+            <ul className="tags tags--large">
+              {t('about.aiTags').map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
 
         <div className="section__head section__head--spaced">

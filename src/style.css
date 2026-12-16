@@ -854,6 +854,34 @@ a.project-ascii:hover .project-ascii__art span {
   margin-bottom: 0.9rem;
 }
 
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.feature-card__stat {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--accent-hot);
+}
+
+.feature-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.feature-card p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.feature-card .tags {
+  margin-top: auto;
+}
+
 /* ---------- Timeline ---------- */
 
 .timeline {

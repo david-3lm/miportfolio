@@ -33,10 +33,10 @@ export const es = {
     role: 'Desarrollador de videojuegos y software',
     tagline:
       'Programación de gameplay, sistemas interactivos y software que se siente bien al usarlo.',
-    location: 'España · Disponible en remoto',
+    location: 'España · Disponible en remoto y presencial en Madrid',
     bio: [
       'Soy desarrollador con formación en programación de sistemas y un grado en Diseño y Desarrollo de Videojuegos. En 42 Madrid construí proyectos de bajo nivel en C y C++ centrados en algoritmos, gestión de memoria, análisis sintáctico y concurrencia, lo que me dio una base sólida para escribir código eficiente y fiable tanto para juegos como para software.',
-      'Como programador de gameplay he trabajado con Unity, Unreal Engine y Godot en equipos multidisciplinares, implementando mecánicas, IA y herramientas, analizando rendimiento y depurando interacciones complejas. También publico pequeños juegos y proyectos de game jam en itch.io, y me encanta convertir una idea de diseño en un sistema jugable o usable y pulirlo hasta que se sienta bien.'
+      'Como programador de gameplay he trabajado con Unity, Unreal Engine y Godot en equipos multidisciplinares, implementando mecánicas, IA y herramientas, analizando rendimiento y depurando interacciones complejas. También publico pequeños juegos y proyectos de game jam de 48 horas en itch.io —a menudo como único programador del equipo— y me encanta convertir una idea de diseño en un sistema jugable o usable y pulirlo hasta que se sienta bien.'
     ],
     skills: [
       {
@@ -80,6 +80,17 @@ export const es = {
           'Sincronización',
           'Optimización',
           'Resolución de problemas'
+        ]
+      },
+      {
+        title: 'Desarrollo asistido por IA',
+        items: [
+          'OpenCode',
+          'Agentes LLM',
+          'Descomposición de tareas',
+          'Revisión de código',
+          'Depuración',
+          'Validación'
         ]
       }
     ],
@@ -147,6 +158,31 @@ export const es = {
     },
     skillsEyebrow: 'herramientas',
     skillsTitle: 'Herramientas de desarrollo',
+    jamsEyebrow: 'práctica creativa',
+    jamsTitle: 'Game jams de 48 horas',
+    jamsCta: 'ver proyectos de jam en itch.io',
+    jamsCardTitle: 'Creatividad bajo presión',
+    jamsText:
+      'Me encantan las game jams de 48 horas: entrenan la resolución rápida de problemas, la toma de decisiones bajo presión y convertir una idea aproximada en una experiencia jugable. He publicado 9 proyectos de game jam en itch.io, en la mayoría de los casos como único programador del equipo.',
+    jamsTags: [
+      'Sprints de 48h',
+      'Prototipado rápido',
+      'Único programador',
+      'Game jams',
+      'Dirección creativa',
+      'Toma de decisiones'
+    ],
+    aiTitle: 'Desarrollo asistido por IA',
+    aiText:
+      'Uso agentes y asistentes LLM como parte de mi flujo de trabajo: descomposición de tareas, prototipado, revisión de código, depuración y validación. No acepto código generado a ciegas: compruebo arquitectura, comportamiento y mantenibilidad.',
+    aiTags: [
+      'OpenCode',
+      'Agentes LLM',
+      'Prototipado',
+      'Revisión de código',
+      'Depuración',
+      'Validación'
+    ],
     experienceEyebrow: 'trayectoria',
     experienceTitle: 'Experiencia',
     educationEyebrow: 'formación',
