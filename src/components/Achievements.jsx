@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Icon } from './Icon.jsx'
 import { pageAchievements } from '../data/achievements.js'
 import { useAchievements } from '../achievements/index.jsx'
-import { useLanguage } from '../i18n/index.jsx'
+import { stripLanguagePrefix, useLanguage } from '../i18n/index.jsx'
 
 export function AchievementTracker() {
   const { unlock } = useAchievements()
@@ -15,7 +15,8 @@ export function AchievementTracker() {
   }, [unlock])
 
   useEffect(() => {
-    const achievementId = pageAchievements[pathname]
+    const basePath = stripLanguagePrefix(pathname) || '/'
+    const achievementId = pageAchievements[basePath]
     if (achievementId) unlock(achievementId)
   }, [pathname, unlock])
 
@@ -80,7 +81,7 @@ export function AchievementToasts() {
 
 export function AchievementComplete() {
   const { completeOpen, dismissComplete } = useAchievements()
-  const { t } = useLanguage()
+  const { t, localizePath } = useLanguage()
   const ctaRef = useRef(null)
 
   useEffect(() => {
@@ -130,7 +131,7 @@ export function AchievementComplete() {
           <Link
             ref={ctaRef}
             className="button"
-            to="/contact#contact-form"
+            to={localizePath('/contact#contact-form')}
             onClick={dismissComplete}
           >
             {t('achievements.completeCta')} <Icon name="arrow-right" size={18} />

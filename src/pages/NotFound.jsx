@@ -3,7 +3,7 @@ import Prompt from '../components/Prompt.jsx'
 import { useLanguage } from '../i18n/index.jsx'
 
 export default function NotFound() {
-  const { t } = useLanguage()
+  const { t, localizePath } = useLanguage()
 
   return (
     <section className="section">
@@ -11,7 +11,7 @@ export default function NotFound() {
         <Prompt command="cd ./404" />
         <h1>{t('notFound.title')}</h1>
         <p className="page-head__lead">{t('notFound.lead')}</p>
-        <Link to="/" className="button">
+        <Link to={localizePath('/')} className="button">
           cd ~
         </Link>
       </div>

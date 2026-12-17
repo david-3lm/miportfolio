@@ -1,0 +1,21 @@
+{
+  "name": "David López — Gameplay Programmer & Software Developer",
+  "short_name": "David López",
+  "description": "Portfolio of David López López, gameplay programmer building mechanics, AI, cameras and interactive systems.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080d17",
+  "theme_color": "#080d17",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

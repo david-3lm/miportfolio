@@ -1,9 +1,6 @@
 import { useMemo, useState } from 'react'
-import { Icon } from '../components/Icon.jsx'
-import ProjectAscii from '../components/ProjectAscii.jsx'
+import ProjectCard from '../components/ProjectCard.jsx'
 import Prompt from '../components/Prompt.jsx'
-import Reveal from '../components/Reveal.jsx'
-import { useAchievements } from '../achievements/index.jsx'
 import { useLanguage, useProjects } from '../i18n/index.jsx'
 
 const categories = [
@@ -12,13 +9,19 @@ const categories = [
   { value: 'software', key: 'projects.categories.software' }
 ]
 
+const featuredOrder = ['diescend', 'ft-transcendence', 'ready-steadicam']
+
+function featuredRank(project) {
+  if (!project.featured) return featuredOrder.length
+  const index = featuredOrder.indexOf(project.slug)
+  return index === -1 ? featuredOrder.length - 1 : index
+}
+
 export default function Projects() {
   const [category, setCategory] = useState('all')
   const [activeTag, setActiveTag] = useState('all')
   const { t } = useLanguage()
   const projects = useProjects()
-  const { unlock } = useAchievements()
-  const openProject = () => unlock('first-project-click')
 
   const byCategory = useMemo(
     () =>
@@ -39,6 +42,11 @@ export default function Projects() {
         ? byCategory
         : byCategory.filter((project) => project.tags.includes(activeTag)),
     [byCategory, activeTag]
+  )
+
+  const ordered = useMemo(
+    () => [...visible].sort((a, b) => featuredRank(a) - featuredRank(b)),
+    [visible]
   )
 
   function selectCategory(value) {
@@ -93,48 +101,22 @@ export default function Projects() {
           </div>
         )}
 
-        <div className="grid grid--3" key={`${category}:${activeTag}`}>
-          {visible.map((project, index) => (
-            <Reveal
-              as="article"
+        <div className="projects-grid" key={`${category}:${activeTag}`}>
+          {ordered.map((project, index) => (
+            <ProjectCard
               key={project.slug}
-              className="card project-card"
+              project={project}
+              index={index}
               delay={index * 60}
-              onClick={openProject}
-            >
-              <div className="project-card__top">
-                <h2>{project.title}</h2>
-                {project.year && (
-                  <span className="project-card__year">{project.year}</span>
-                )}
-              </div>
-              <ProjectAscii
-                slug={project.slug}
-                title={project.title}
-                href={project.live}
-                onOpen={openProject}
-              />
-              <p>{project.description}</p>
-              <ul className="tags">
-                {project.tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
-              </ul>
-              {(project.live || project.repo) && (
-                <div className="project-card__links">
-                  {project.live && (
-                    <a href={project.live} target="_blank" rel="noreferrer">
-                      {t('common.playView')} <Icon name="external" size={15} />
-                    </a>
-                  )}
-                  {project.repo && (
-                    <a href={project.repo} target="_blank" rel="noreferrer">
-                      {t('common.source')} <Icon name="github" size={15} />
-                    </a>
-                  )}
-                </div>
-              )}
-            </Reveal>
+              headingLevel="h2"
+              variant={
+                project.featured
+                  ? index === 0
+                    ? 'lead'
+                    : 'featured'
+                  : 'default'
+              }
+            />
           ))}
         </div>
 

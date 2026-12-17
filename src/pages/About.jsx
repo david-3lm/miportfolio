@@ -25,33 +25,52 @@ export default function About() {
             ))}
           </div>
 
-          <aside className="card about-facts">
-            <h2>{t('about.quickFacts')}</h2>
-            <dl>
-              <div>
-                <dt>{t('about.facts.role')}</dt>
-                <dd>{profile.role}</dd>
+          <div className="about-side">
+            <figure className="terminal about-photo">
+              <div className="terminal__bar">
+                <span className="terminal__dots" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className="terminal__title">./portrait.webp</span>
               </div>
-              <div>
-                <dt>{t('about.facts.location')}</dt>
-                <dd>{profile.location}</dd>
-              </div>
-              <div>
-                <dt>{t('about.facts.email')}</dt>
-                <dd>
-                  <a href={`mailto:${profile.email}`}>{profile.email}</a>
-                </dd>
-              </div>
-              <div>
-                <dt>{t('about.facts.languages')}</dt>
-                <dd>
-                  {profile.languages
-                    .map((language) => `${language.name} (${language.level})`)
-                    .join(' · ')}
-                </dd>
-              </div>
-            </dl>
-          </aside>
+              <img
+                src="/portrait.webp"
+                alt={t('about.photoAlt')}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+
+            <aside className="card about-facts">
+              <h2>{t('about.quickFacts')}</h2>
+              <dl>
+                <div>
+                  <dt>{t('about.facts.role')}</dt>
+                  <dd>{profile.role}</dd>
+                </div>
+                <div>
+                  <dt>{t('about.facts.location')}</dt>
+                  <dd>{profile.location}</dd>
+                </div>
+                <div>
+                  <dt>{t('about.facts.email')}</dt>
+                  <dd>
+                    <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t('about.facts.languages')}</dt>
+                  <dd>
+                    {profile.languages
+                      .map((language) => `${language.name} (${language.level})`)
+                      .join(' · ')}
+                  </dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
         </div>
 
         <div className="section__head section__head--spaced">

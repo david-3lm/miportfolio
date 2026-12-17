@@ -1,8 +1,8 @@
 export const en = {
   meta: {
-    title: 'David López - Game & Software Developer',
+    title: 'David López — Gameplay Programmer & Software Developer',
     description:
-      'Portfolio of David López López, a developer focused on gameplay programming, interactive systems, and polished digital experiences.'
+      'Portfolio of David López López, a gameplay programmer building mechanics, AI, cameras and interactive systems — from 48-hour game jams to Unity and Unreal projects.'
   },
   common: {
     skipToContent: 'Skip to content',
@@ -30,9 +30,9 @@ export const en = {
     email: 'Email'
   },
   profile: {
-    role: 'Game & Software Developer',
+    role: 'Gameplay Programmer & Software Developer',
     tagline:
-      'Gameplay programming, interactive systems, and software that feels good to use.',
+      'I build gameplay mechanics, AI and player systems — cameras, controls and interactions engineered so a game feels right in your hands.',
     location: 'Spain · Open to remote & onsite roles in Madrid',
     bio: [
       'I am a developer with a background in systems programming and a degree in Video Game Design and Development. At 42 Madrid I built low-level projects in C and C++ focused on algorithms, memory management, parsing, and concurrency, which gave me a strong foundation for writing efficient and reliable code for both games and software.',
@@ -148,6 +148,7 @@ export const en = {
   },
   about: {
     title: 'A developer who cares about how it feels.',
+    photoAlt: 'Portrait of David López',
     quickFacts: 'Quick facts',
     facts: {
       role: 'role',
@@ -202,90 +203,177 @@ export const en = {
       game: 'games'
     },
     empty: 'No projects match that filter yet.',
+    caseStudy: 'case study',
+    readCase: 'read case study',
+    mediaPreview: 'preview',
+    mediaAlt: 'Screenshot of {title}',
+    noCapture: 'no visual capture yet — open the case study',
+    factsTitle: 'Project facts',
+    roleLabel: 'role',
+    typeLabel: 'type',
+    contextLabel: 'context',
+    stackLabel: 'stack',
+    challengeTitle: 'The challenge',
+    decisionsTitle: 'Technical decisions',
+    outcomeTitle: 'Outcome',
+    nextProject: 'next project',
+    backToProjects: 'cd ../projects',
+    featuredLabel: 'featured',
+    projectNotFoundTitle: 'Project not found',
+    projectNotFoundLead: 'This project does not exist or has moved.',
     items: {
       'ft-transcendence': {
         title: 'ft_transcendence',
         description:
           'Final project at 42 Madrid: a collaborative card game based on Chinchón. Integrated Godot with PostgreSQL and HTTP requests, with services and the runtime environment connected and managed through Docker.',
+        role: 'Programmer — gameplay, multiplayer, SQL backend and Docker',
+        challenge:
+          'Final project at 42 Madrid: a collaborative Chinchón card game where players compete over the web and the whole stack has to run reliably.',
+        decisions: [
+          {
+            title: 'Multiplayer card game with a SQL-backed backend',
+            text: 'Implemented the multiplayer card game with HTTP communication between Godot and a relational SQL database, keeping game and player data outside the client.'
+          },
+          {
+            title: 'Containerized web deployment',
+            text: 'Packaged the services and runtime environment with Docker so the entire stack could run consistently in the browser.'
+          }
+        ],
+        outcome:
+          '42 Madrid final project: a playable browser card game with Godot, a SQL database and Dockerized services.',
         tags: ['Godot', 'PostgreSQL', 'HTTP', 'Docker']
       },
       minishell: {
         title: 'Minishell',
         description:
           'A Unix-like shell built in C, covering parsing, memory management, and process behavior.',
+        role: 'Systems programmer — C, parsing and process management',
+        outcome: 'Completed at 42 Madrid as a Common Core project.',
         tags: ['C', 'Shell', 'Parsing', 'Processes']
       },
       'dining-philosophers': {
         title: 'Dining Philosophers',
         description:
           'A concurrency exercise in C using threads and resource synchronization.',
+        role: 'Systems programmer — C, threads and synchronization',
+        outcome: 'Completed at 42 Madrid as a Common Core project.',
         tags: ['C', 'Threads', 'Concurrency', 'Synchronization']
       },
       'sorting-algorithm': {
         title: 'Sorting Algorithm Project',
         description:
           'Implementation and optimization of sorting algorithms, with attention to complexity and efficiency.',
+        role: 'Systems programmer — C, algorithms and optimization',
+        outcome: 'Completed at 42 Madrid as a Common Core project.',
         tags: ['C', 'Algorithms', 'Sorting', 'Optimization']
       },
       'petricor-en-la-bahia': {
         title: 'Petricor en la Bahía',
         description:
           'Patrol the waters around Bahía Petricor with your little boat and help its inhabitants in this incremental game.',
+        role: 'Programmer — gameplay, mechanics and sound',
+        outcome: 'Published game-jam project on itch.io.',
         tags: ['Game Jam', 'Adventure']
       },
       'ready-steadicam': {
         title: 'Ready, Steadicam!',
         description:
           'Join Labuho on a multiplayer bus trip through Madrid and try to take the best photos.',
+        role: 'Programmer — multiplayer, car physics and gameplay systems',
+        challenge:
+          'A local asymmetric multiplayer bus trip through Madrid where friends compete for the best photos — it had to be instant fun and feel good to control.',
+        decisions: [
+          {
+            title: 'Local asymmetric multiplayer',
+            text: 'Designed and built a shared-screen multiplayer mode where each player has a different role and perspective, keeping the session readable and immediately playable.'
+          },
+          {
+            title: 'Car physics that feels fun',
+            text: 'Developed a vehicle physics layer focused on feel: responsive controls, playful drifting and collisions tuned for comedy over simulation.'
+          }
+        ],
+        outcome:
+          'Published game-jam project on itch.io: local asymmetric multiplayer with a playful car physics system.',
         tags: ['Game Jam', 'Role Playing']
       },
       'nasa-space-apps-challenge': {
         title: 'NASA Space Apps Challenge',
         description:
           'A browser-based project built for the NASA Space Apps Challenge.',
+        role: 'Programmer — browser hackathon project',
+        outcome: 'Built for the NASA Space Apps Challenge hackathon.',
         tags: ['Hackathon']
       },
       diescend: {
         title: 'Diescend',
         description:
           'Descend the tower by betting on dice battles while defeating members of your old mafia gang.',
+        role: 'Programmer — gameplay, AI, betting systems and sound',
+        challenge:
+          'Descending the tower through dice-battle bets while defeating your old mafia gang — the game needed randomness that felt tense and an AI capable of playing the same betting game.',
+        decisions: [
+          {
+            title: 'Betting and randomness as the core loop',
+            text: 'Designed the dice-battle betting as the central risk/reward mechanic, turning every roll into a push-your-luck decision instead of a fixed combat step.'
+          },
+          {
+            title: 'An AI that plays the betting game',
+            text: 'Built the enemy AI around the same betting and randomness rules, so opponents read the state, weigh the odds and react to the player decisions.'
+          }
+        ],
+        outcome:
+          'Published game-jam project on itch.io: a playable loop where betting, randomness and AI reinforce each other.',
         tags: ['Game Jam', 'Strategy']
       },
       'tiny-broom-vroom': {
         title: 'Tiny Broom Vroom!',
         description: 'When cleaning becomes a game.',
+        role: 'Programmer — gameplay, mechanics and sound',
+        outcome: 'Published game-jam project on itch.io.',
         tags: ['Game Jam', 'Puzzle']
       },
       serpentina: {
         title: 'Serpentina',
         description:
           'Help Serpentina the cat steal the sardine without being detected in this stealth game.',
+        role: 'Programmer — gameplay, mechanics and sound',
+        outcome: 'Published game-jam project on itch.io.',
         tags: ['Game Jam', 'Adventure']
       },
       duskhunter: {
         title: 'Duskhunter',
         description: 'A roguelike built around the use of color.',
+        role: 'Programmer — gameplay, mechanics and sound',
+        outcome: 'Published game-jam project on itch.io.',
         tags: ['Game Jam', 'Action']
       },
       'san-aisidro': {
         title: 'San A.I.sidro',
         description: 'Choose the Madrid you want.',
+        role: 'Programmer — gameplay, mechanics and sound',
+        outcome: 'Published game-jam project on itch.io.',
         tags: ['Game Jam', 'Visual Novel']
       },
       echameuncable: {
         title: 'ÉchameUnCable',
         description: 'Locate ports and untangle stories. Tune in with us.',
+        role: 'Programmer — gameplay, mechanics and sound',
+        outcome: 'Published game-jam project on itch.io.',
         tags: ['Game Jam', 'Puzzle']
       },
       'donde-esta-mi-vida': {
         title: '¿Dónde está mi vida?',
         description:
           'A narrative and immersive game that makes you reflect on digital health and well-being in the world we live in.',
+        role: 'Programmer — gameplay, mechanics and sound',
+        outcome: 'Published game-jam project on itch.io.',
         tags: ['Game Jam', 'Educational']
       },
       'chess-holywar': {
         title: 'Chess: HolyWar',
         description: 'A strategy game based on chess.',
+        role: 'Gameplay programmer — mechanics, AI and systems',
+        outcome: 'Published on itch.io.',
         tags: ['Strategy']
       }
     }

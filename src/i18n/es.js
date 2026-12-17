@@ -1,8 +1,8 @@
 export const es = {
   meta: {
-    title: 'David López - Desarrollador de videojuegos y software',
+    title: 'David López — Programador de gameplay y desarrollador de software',
     description:
-      'Portafolio de David López López, desarrollador centrado en programación de gameplay, software interactivo y experiencias digitales cuidadas.'
+      'Portafolio de David López López, programador de gameplay especializado en mecánicas, IA, cámaras y sistemas interactivos: de game jams de 48 horas a proyectos con Unity y Unreal.'
   },
   common: {
     skipToContent: 'Saltar al contenido',
@@ -30,9 +30,9 @@ export const es = {
     email: 'Correo'
   },
   profile: {
-    role: 'Desarrollador de videojuegos y software',
+    role: 'Programador de gameplay y desarrollador de software',
     tagline:
-      'Programación de gameplay, sistemas interactivos y software que se siente bien al usarlo.',
+      'Construyo mecánicas de gameplay, IA y sistemas para el jugador — cámaras, controles e interacciones diseñadas para que un juego se sienta bien en las manos.',
     location: 'España · Disponible en remoto y presencial en Madrid',
     bio: [
       'Soy desarrollador con formación en programación de sistemas y un grado en Diseño y Desarrollo de Videojuegos. En 42 Madrid construí proyectos de bajo nivel en C y C++ centrados en algoritmos, gestión de memoria, análisis sintáctico y concurrencia, lo que me dio una base sólida para escribir código eficiente y fiable tanto para juegos como para software.',
@@ -149,6 +149,7 @@ export const es = {
   },
   about: {
     title: 'Un desarrollador que cuida cómo se siente.',
+    photoAlt: 'Retrato de David López',
     quickFacts: 'Datos rápidos',
     facts: {
       role: 'rol',
@@ -203,90 +204,177 @@ export const es = {
       game: 'juegos'
     },
     empty: 'Todavía no hay proyectos que coincidan con ese filtro.',
+    caseStudy: 'caso de estudio',
+    readCase: 'leer caso de estudio',
+    mediaPreview: 'vista previa',
+    mediaAlt: 'Captura de {title}',
+    noCapture: 'sin captura visual todavía — abre el caso de estudio',
+    factsTitle: 'Ficha del proyecto',
+    roleLabel: 'rol',
+    typeLabel: 'tipo',
+    contextLabel: 'contexto',
+    stackLabel: 'stack',
+    challengeTitle: 'El reto',
+    decisionsTitle: 'Decisiones técnicas',
+    outcomeTitle: 'Resultado',
+    nextProject: 'siguiente proyecto',
+    backToProjects: 'cd ../projects',
+    featuredLabel: 'destacado',
+    projectNotFoundTitle: 'Proyecto no encontrado',
+    projectNotFoundLead: 'Este proyecto no existe o se ha movido.',
     items: {
       'ft-transcendence': {
         title: 'ft_transcendence',
         description:
           'Proyecto final en 42 Madrid: un juego de cartas colaborativo basado en el Chinchón. Integró Godot con PostgreSQL y peticiones HTTP, con los servicios y el entorno de ejecución conectados y gestionados mediante Docker.',
+        role: 'Programador — gameplay, multijugador, backend SQL y Docker',
+        challenge:
+          'Proyecto final en 42 Madrid: un juego de cartas Chinchón colaborativo en el que los jugadores compiten desde el navegador y todo el stack debe funcionar de forma fiable.',
+        decisions: [
+          {
+            title: 'Juego de cartas multijugador con backend SQL',
+            text: 'Implementé el juego de cartas multijugador con comunicación HTTP entre Godot y una base de datos SQL relacional, manteniendo los datos de partida y jugadores fuera del cliente.'
+          },
+          {
+            title: 'Despliegue web con Docker',
+            text: 'Empaqueté los servicios y el entorno de ejecución con Docker para que todo el stack pudiera ejecutarse de forma consistente en el navegador.'
+          }
+        ],
+        outcome:
+          'Proyecto final de 42 Madrid: un juego de cartas jugable en navegador con Godot, base de datos SQL y servicios dockerizados.',
         tags: ['Godot', 'PostgreSQL', 'HTTP', 'Docker']
       },
       minishell: {
         title: 'Minishell',
         description:
           'Una shell tipo Unix construida en C, que abarca análisis sintáctico, gestión de memoria y comportamiento de procesos.',
+        role: 'Programador de sistemas — C, parseo y gestión de procesos',
+        outcome: 'Completado en 42 Madrid como proyecto del Common Core.',
         tags: ['C', 'Shell', 'Parseo', 'Procesos']
       },
       'dining-philosophers': {
         title: 'Filósofos comensales',
         description:
           'Un ejercicio de concurrencia en C usando hilos y sincronización de recursos.',
+        role: 'Programador de sistemas — C, hilos y sincronización',
+        outcome: 'Completado en 42 Madrid como proyecto del Common Core.',
         tags: ['C', 'Hilos', 'Concurrencia', 'Sincronización']
       },
       'sorting-algorithm': {
         title: 'Proyecto de algoritmos de ordenación',
         description:
           'Implementación y optimización de algoritmos de ordenación, prestando atención a la complejidad y la eficiencia.',
+        role: 'Programador de sistemas — C, algoritmos y optimización',
+        outcome: 'Completado en 42 Madrid como proyecto del Common Core.',
         tags: ['C', 'Algoritmos', 'Ordenación', 'Optimización']
       },
       'petricor-en-la-bahia': {
         title: 'Petricor en la Bahía',
         description:
           'Patrulla las aguas alrededor de Bahía Petricor con tu pequeña barca y ayuda a sus habitantes en este juego incremental.',
+        role: 'Programador — gameplay, mecánicas y sonido',
+        outcome: 'Proyecto de game jam publicado en itch.io.',
         tags: ['Game Jam', 'Aventura']
       },
       'ready-steadicam': {
         title: 'Ready, Steadicam!',
         description:
           'Acompaña a Labuho en un viaje en autobús multijugador por Madrid e intenta hacer las mejores fotos.',
+        role: 'Programador — multijugador, físicas de coches y sistemas de gameplay',
+        challenge:
+          'Un viaje en autobús multijugador local y asimétrico por Madrid en el que los amigos compiten por las mejores fotos: tenía que ser diversión inmediata y sentirse bien al controlarlo.',
+        decisions: [
+          {
+            title: 'Multijugador local asimétrico',
+            text: 'Diseñé e implementé un modo multijugador local en pantalla compartida donde cada jugador tiene un rol y una perspectiva distintos, manteniendo la partida legible e inmediata.'
+          },
+          {
+            title: 'Físicas de coches divertidas',
+            text: 'Desarrollé una capa de físicas de vehículo centrada en la sensación: controles responsivos, derrapes juguetones y colisiones ajustadas para la diversión más que para la simulación.'
+          }
+        ],
+        outcome:
+          'Proyecto de game jam publicado en itch.io: multijugador local asimétrico con un sistema de físicas de coches divertido.',
         tags: ['Game Jam', 'Rol']
       },
       'nasa-space-apps-challenge': {
         title: 'NASA Space Apps Challenge',
         description:
           'Un proyecto para navegador creado para el NASA Space Apps Challenge.',
+        role: 'Programador — proyecto web para hackathon',
+        outcome: 'Proyecto creado para el NASA Space Apps Challenge.',
         tags: ['Hackathon']
       },
       diescend: {
         title: 'Diescend',
         description:
           'Desciende por la torre apostando en batallas de dados mientras derrotas a los miembros de tu antigua banda de la mafia.',
+        role: 'Programador — gameplay, IA, sistemas de apuestas y sonido',
+        challenge:
+          'Descender por la torre apostando en batallas de dados mientras derrotas a los miembros de tu antigua banda de la mafia: el juego necesitaba aleatoriedad con tensión y una IA capaz de jugar ese mismo sistema de apuestas.',
+        decisions: [
+          {
+            title: 'Apuestas y aleatoriedad como bucle central',
+            text: 'Diseñé las apuestas de las batallas de dados como el mecanismo central de riesgo y recompensa, convirtiendo cada tirada en una decisión de arriesgarse o asegurar en lugar de un paso de combate fijo.'
+          },
+          {
+            title: 'Una IA que juega a las apuestas',
+            text: 'Construí la IA enemiga sobre las mismas reglas de apuestas y aleatoriedad, para que los rivales leyeran el estado, valoraran las probabilidades y reaccionaran a las decisiones del jugador.'
+          }
+        ],
+        outcome:
+          'Proyecto de game jam publicado en itch.io: un bucle jugable donde apuestas, aleatoriedad e IA se retroalimentan.',
         tags: ['Game Jam', 'Estrategia']
       },
       'tiny-broom-vroom': {
         title: 'Tiny Broom Vroom!',
         description: 'Cuando limpiar se convierte en un juego.',
+        role: 'Programador — gameplay, mecánicas y sonido',
+        outcome: 'Proyecto de game jam publicado en itch.io.',
         tags: ['Game Jam', 'Puzle']
       },
       serpentina: {
         title: 'Serpentina',
         description:
           'Ayuda a Serpentina, la gata, a robar la sardina sin ser detectada en este juego de sigilo.',
+        role: 'Programador — gameplay, mecánicas y sonido',
+        outcome: 'Proyecto de game jam publicado en itch.io.',
         tags: ['Game Jam', 'Aventura']
       },
       duskhunter: {
         title: 'Duskhunter',
         description: 'Un roguelike construido en torno al uso del color.',
+        role: 'Programador — gameplay, mecánicas y sonido',
+        outcome: 'Proyecto de game jam publicado en itch.io.',
         tags: ['Game Jam', 'Acción']
       },
       'san-aisidro': {
         title: 'San A.I.sidro',
         description: 'Elige el Madrid que quieres.',
+        role: 'Programador — gameplay, mecánicas y sonido',
+        outcome: 'Proyecto de game jam publicado en itch.io.',
         tags: ['Game Jam', 'Novela visual']
       },
       echameuncable: {
         title: 'ÉchameUnCable',
         description: 'Localiza puertos y desenreda historias. Sintoniza con nosotros.',
+        role: 'Programador — gameplay, mecánicas y sonido',
+        outcome: 'Proyecto de game jam publicado en itch.io.',
         tags: ['Game Jam', 'Puzle']
       },
       'donde-esta-mi-vida': {
         title: '¿Dónde está mi vida?',
         description:
           'Un juego narrativo e inmersivo que te hace reflexionar sobre la salud y el bienestar digital en el mundo en el que vivimos.',
+        role: 'Programador — gameplay, mecánicas y sonido',
+        outcome: 'Proyecto de game jam publicado en itch.io.',
         tags: ['Game Jam', 'Educativo']
       },
       'chess-holywar': {
         title: 'Chess: HolyWar',
         description: 'Un juego de estrategia basado en el ajedrez.',
+        role: 'Programador de gameplay — mecánicas, IA y sistemas',
+        outcome: 'Publicado en itch.io.',
         tags: ['Estrategia']
       }
     }

@@ -15,7 +15,7 @@ const links = [
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
-  const { t } = useLanguage()
+  const { t, localizePath } = useLanguage()
   const profile = useProfile()
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export default function Navbar() {
     <header className="navbar">
       <div className="container navbar__inner">
         <Link
-          to="/"
+          to={localizePath('/')}
           className="brand"
           aria-label={`${profile.name} - ${t('nav.home')}`}
         >
@@ -55,8 +55,8 @@ export default function Navbar() {
             {links.map((link) => (
               <li key={link.to}>
                 <NavLink
-                  to={link.to}
-                  end={link.to === '/'}
+                  to={localizePath(link.to)}
+                  end={link.key === 'nav.home'}
                   className={({ isActive }) =>
                     `nav__link${isActive ? ' nav__link--active' : ''}`
                   }

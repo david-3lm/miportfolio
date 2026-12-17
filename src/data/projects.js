@@ -5,7 +5,8 @@ export const projectMeta = [
     category: 'software',
     featured: true,
     repo: null,
-    live: null
+    live: null,
+    image: null
   },
   {
     slug: 'minishell',
@@ -13,7 +14,8 @@ export const projectMeta = [
     category: 'software',
     featured: false,
     repo: null,
-    live: null
+    live: null,
+    image: null
   },
   {
     slug: 'dining-philosophers',
@@ -21,7 +23,8 @@ export const projectMeta = [
     category: 'software',
     featured: false,
     repo: null,
-    live: null
+    live: null,
+    image: null
   },
   {
     slug: 'sorting-algorithm',
@@ -29,7 +32,8 @@ export const projectMeta = [
     category: 'software',
     featured: false,
     repo: null,
-    live: null
+    live: null,
+    image: null
   },
   {
     slug: 'petricor-en-la-bahia',
@@ -37,7 +41,8 @@ export const projectMeta = [
     category: 'game',
     featured: false,
     repo: null,
-    live: 'https://c4lipo.itch.io/petricor-en-la-baha'
+    live: 'https://c4lipo.itch.io/petricor-en-la-baha',
+    image: '/projects/petricor-en-la-bahia.webp'
   },
   {
     slug: 'ready-steadicam',
@@ -45,7 +50,8 @@ export const projectMeta = [
     category: 'game',
     featured: true,
     repo: null,
-    live: 'https://david-3lm.itch.io/ready-steadicam'
+    live: 'https://david-3lm.itch.io/ready-steadicam',
+    image: '/projects/ready-steadicam.webp'
   },
   {
     slug: 'nasa-space-apps-challenge',
@@ -53,7 +59,8 @@ export const projectMeta = [
     category: 'game',
     featured: false,
     repo: null,
-    live: 'https://david-3lm.itch.io/nasa-space-apps-challenge'
+    live: 'https://david-3lm.itch.io/nasa-space-apps-challenge',
+    image: null
   },
   {
     slug: 'diescend',
@@ -61,7 +68,8 @@ export const projectMeta = [
     category: 'game',
     featured: true,
     repo: null,
-    live: 'https://c4lipo.itch.io/diescend'
+    live: 'https://c4lipo.itch.io/diescend',
+    image: '/projects/diescend.webp'
   },
   {
     slug: 'tiny-broom-vroom',
@@ -69,7 +77,8 @@ export const projectMeta = [
     category: 'game',
     featured: false,
     repo: null,
-    live: 'https://laucia111.itch.io/tiny-broom-vroom'
+    live: 'https://laucia111.itch.io/tiny-broom-vroom',
+    image: '/projects/tiny-broom-vroom.webp'
   },
   {
     slug: 'serpentina',
@@ -77,7 +86,8 @@ export const projectMeta = [
     category: 'game',
     featured: false,
     repo: null,
-    live: 'https://portaminas.itch.io/serpentina'
+    live: 'https://portaminas.itch.io/serpentina',
+    image: '/projects/serpentina.webp'
   },
   {
     slug: 'duskhunter',
@@ -85,7 +95,8 @@ export const projectMeta = [
     category: 'game',
     featured: false,
     repo: null,
-    live: 'https://david-3lm.itch.io/duskhunter'
+    live: 'https://david-3lm.itch.io/duskhunter',
+    image: '/projects/duskhunter.webp'
   },
   {
     slug: 'san-aisidro',
@@ -93,7 +104,8 @@ export const projectMeta = [
     category: 'game',
     featured: false,
     repo: null,
-    live: 'https://david-3lm.itch.io/san-aisidro'
+    live: 'https://david-3lm.itch.io/san-aisidro',
+    image: '/projects/san-aisidro.webp'
   },
   {
     slug: 'echameuncable',
@@ -101,7 +113,8 @@ export const projectMeta = [
     category: 'game',
     featured: false,
     repo: null,
-    live: 'https://ignavilla.itch.io/echameuncable'
+    live: 'https://ignavilla.itch.io/echameuncable',
+    image: '/projects/echameuncable.webp'
   },
   {
     slug: 'donde-esta-mi-vida',
@@ -109,7 +122,8 @@ export const projectMeta = [
     category: 'game',
     featured: false,
     repo: null,
-    live: 'https://manuelgg192.itch.io/donde-esta-mi-vida'
+    live: 'https://manuelgg192.itch.io/donde-esta-mi-vida',
+    image: '/projects/donde-esta-mi-vida.webp'
   },
   {
     slug: 'chess-holywar',
@@ -117,6 +131,7 @@ export const projectMeta = [
     category: 'game',
     featured: false,
     repo: null,
-    live: 'https://chubbycat-games.itch.io/chess-holywar'
+    live: 'https://chubbycat-games.itch.io/chess-holywar',
+    image: '/projects/chess-holywar.webp'
   }
 ]

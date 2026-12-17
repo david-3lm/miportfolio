@@ -3,14 +3,14 @@ import { Icon } from './Icon.jsx'
 import { useLanguage, useProfile } from '../i18n/index.jsx'
 
 export default function Footer() {
-  const { t } = useLanguage()
+  const { t, localizePath } = useLanguage()
   const profile = useProfile()
 
   return (
     <footer className="footer">
       <div className="container footer__inner">
         <div className="footer__brand">
-          <Link to="/" className="brand">
+          <Link to={localizePath('/')} className="brand">
             <span className="brand__mark" aria-hidden="true">
               &gt;_
             </span>
@@ -20,9 +20,9 @@ export default function Footer() {
         </div>
 
         <nav className="footer__nav" aria-label={t('common.footerNav')}>
-          <Link to="/about">./{t('nav.about')}</Link>
-          <Link to="/projects">./{t('nav.projects')}</Link>
-          <Link to="/contact">./{t('nav.contact')}</Link>
+          <Link to={localizePath('/about')}>./{t('nav.about')}</Link>
+          <Link to={localizePath('/projects')}>./{t('nav.projects')}</Link>
+          <Link to={localizePath('/contact')}>./{t('nav.contact')}</Link>
         </nav>
 
         <div className="footer__socials">

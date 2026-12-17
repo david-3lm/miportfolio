@@ -9,10 +9,12 @@ import {
 } from './Achievements.jsx'
 import { useLanguage } from '../i18n/index.jsx'
 import useLanguageRewrite from '../hooks/useLanguageRewrite.js'
+import useSeo from '../hooks/useSeo.js'
 
 export default function Layout() {
   const { t } = useLanguage()
   useLanguageRewrite()
+  useSeo()
 
   return (
     <>

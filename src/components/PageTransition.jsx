@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
+import { stripLanguagePrefix } from '../i18n/index.jsx'
 
 const OFF_MS = 210
 const ON_MS = 300
@@ -14,6 +15,16 @@ export default function PageTransition({ children }) {
     const next = `${location.pathname}${location.search}`
     const current = `${displayLocation.pathname}${displayLocation.search}`
     if (next === current) return
+
+    const samePageDifferentLanguage =
+      stripLanguagePrefix(location.pathname) ===
+        stripLanguagePrefix(displayLocation.pathname) &&
+      location.search === displayLocation.search
+
+    if (samePageDifferentLanguage) {
+      setDisplayLocation(location)
+      return
+    }
 
     const reducedMotion = window.matchMedia?.(
       '(prefers-reduced-motion: reduce)'

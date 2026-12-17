@@ -8,12 +8,12 @@ import './style.css'
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <LanguageProvider>
-      <AchievementProvider>
-        <BrowserRouter>
+    <BrowserRouter>
+      <LanguageProvider>
+        <AchievementProvider>
           <App />
-        </BrowserRouter>
-      </AchievementProvider>
-    </LanguageProvider>
+        </AchievementProvider>
+      </LanguageProvider>
+    </BrowserRouter>
   </React.StrictMode>
 )

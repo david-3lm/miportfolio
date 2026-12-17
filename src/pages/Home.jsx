@@ -1,19 +1,15 @@
 import { Link } from 'react-router-dom'
 import { Icon } from '../components/Icon.jsx'
-import ProjectAscii from '../components/ProjectAscii.jsx'
+import ProjectCard from '../components/ProjectCard.jsx'
 import Prompt from '../components/Prompt.jsx'
-import Reveal from '../components/Reveal.jsx'
-import { useAchievements } from '../achievements/index.jsx'
 import { useLanguage, useProfile, useProjects } from '../i18n/index.jsx'
 
 const featuredOrder = ['diescend', 'ft-transcendence', 'ready-steadicam']
 
 export default function Home() {
-  const { t } = useLanguage()
+  const { t, localizePath } = useLanguage()
   const profile = useProfile()
   const projects = useProjects()
-  const { unlock } = useAchievements()
-  const openProject = () => unlock('first-project-click')
 
   const featured = projects
     .filter((project) => project.featured)
@@ -54,10 +50,13 @@ export default function Home() {
               </p>
 
               <div className="hero__actions">
-                <Link to="/projects" className="button">
+                <Link to={localizePath('/projects')} className="button">
                   {t('home.viewProjects')}
                 </Link>
-                <Link to="/contact" className="button button--ghost">
+                <Link
+                  to={localizePath('/contact')}
+                  className="button button--ghost"
+                >
                   {t('home.contact')}
                 </Link>
               </div>
@@ -73,53 +72,21 @@ export default function Home() {
               <p className="eyebrow">{t('home.featuredEyebrow')}</p>
               <h2>{t('home.featuredTitle')}</h2>
             </div>
-            <Link to="/projects" className="link-arrow">
+            <Link to={localizePath('/projects')} className="link-arrow">
               {t('home.allProjects')} <Icon name="arrow-right" size={16} />
             </Link>
           </div>
 
-          <div className="grid grid--3">
+          <div className="projects-grid">
             {featured.map((project, index) => (
-              <Reveal
-                as="article"
+              <ProjectCard
                 key={project.slug}
-                className="card project-card"
+                project={project}
+                index={index}
                 delay={index * 90}
-                onClick={openProject}
-              >
-                <div className="project-card__top">
-                  <h3>{project.title}</h3>
-                  {project.year && (
-                    <span className="project-card__year">{project.year}</span>
-                  )}
-                </div>
-                <ProjectAscii
-                  slug={project.slug}
-                  title={project.title}
-                  href={project.live}
-                  onOpen={openProject}
-                />
-                <p>{project.description}</p>
-                <ul className="tags">
-                  {project.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
-                {(project.live || project.repo) && (
-                  <div className="project-card__links">
-                    {project.live && (
-                      <a href={project.live} target="_blank" rel="noreferrer">
-                        {t('common.playView')} <Icon name="external" size={15} />
-                      </a>
-                    )}
-                    {project.repo && (
-                      <a href={project.repo} target="_blank" rel="noreferrer">
-                        {t('common.source')} <Icon name="github" size={15} />
-                      </a>
-                    )}
-                  </div>
-                )}
-              </Reveal>
+                variant={index === 0 ? 'lead' : 'featured'}
+                headingLevel="h3"
+              />
             ))}
           </div>
         </div>
@@ -132,7 +99,7 @@ export default function Home() {
             <h2>{t('home.nextTitle')}</h2>
             <p>{t('home.nextText')}</p>
           </div>
-          <Link to="/contact" className="button">
+          <Link to={localizePath('/contact')} className="button">
             {t('home.startConversation')}
           </Link>
         </div>
